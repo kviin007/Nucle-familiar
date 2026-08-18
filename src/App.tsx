@@ -18,6 +18,7 @@ import TareasDiariasScreen from './components/TareasDiariasScreen';
 import FocusModeOverlay from './components/FocusModeOverlay';
 import LiveActivityBanner from './components/LiveActivityBanner';
 import GeminiAdvisorModal from './components/GeminiAdvisorModal';
+import WidgetsScreen from './components/WidgetsScreen';
 import { getGoogleToken, setGoogleToken } from './services/googleWorkspace';
 import { pushNotificationService } from './services/pushNotificationService';
 import ConfirmCriticalTaskModal from './components/ConfirmCriticalTaskModal';
@@ -1753,6 +1754,15 @@ export default function App() {
                     showToast={showToast}
                   />
                 )}
+                {view === 'widgets' && (
+                  <WidgetsScreen
+                    currentUser={currentUser}
+                    tareas={tareas}
+                    onToggleTask={handleTaskClick}
+                    onSnoozeTask={handleSnoozeTask}
+                    showToast={showToast}
+                  />
+                )}
                 {view === 'admin-dashboard' && (
                   <AdminPanelDashboard
                     usuarios={(isAdmin && (allUsuariosAdmin.length > 0 || allFamiliasAdmin.length > 0)) ? allUsuariosAdmin : usuarios}
@@ -1847,6 +1857,7 @@ export default function App() {
           { id: 'hoy', label: 'Hoy', icon: 'home' },
           { id: 'tareas', label: 'Tareas', icon: 'task_alt' },
           { id: 'metas', label: 'Metas', icon: 'target' },
+          { id: 'widgets', label: 'Widgets', icon: 'widgets' },
           { id: 'diario', label: 'Diario', icon: 'menu_book' },
           { id: 'perfil', label: 'Perfil', icon: 'account_circle' },
           { id: 'familia', label: 'Familia', icon: 'group' },

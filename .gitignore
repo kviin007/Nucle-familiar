@@ -1,8 +1,64 @@
+```
+# Dependencies
 node_modules/
+
+# Build artifacts
 build/
 dist/
-coverage/
-.DS_Store
+target/
+
+# Android build files
+android/build/
+android/app/build/
+*.apk
+
+# Gradle
+.gradle/
+!android/gradle/wrapper/gradle-wrapper.jar
+
+# Capacitor
+capacitor.config.json
+!capacitor.config.json
+
+# Temporary files
+*.tmp
+*.temp
 *.log
-.env*
-!.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+```
