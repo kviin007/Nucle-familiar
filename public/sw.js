@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nucleo-pwa-cache-v1';
+const CACHE_NAME = 'nucleo-pwa-cache-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -8,7 +8,7 @@ const ASSETS_TO_CACHE = [
   '/icons/icon.svg'
 ];
 
-// Install Event: Pre-cache static shell
+// Install Event: Pre-cache app shell
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -91,6 +91,46 @@ self.addEventListener('notificationclick', (event) => {
         return clients.openWindow(targetUrl);
       }
     })
+  );
+});
+
+// Background Sync for offline task updates
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'sync-tasks') {
+    event.waitUntil(
+      // When online, pending tasks will be synced automatically by the app
+      console.log('[SW] Background sync triggered for tasks')
+    );
+  }
+});
+
+// Periodic Background Sync (for widgets and live activities)
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'update-widgets') {
+    event.waitUntil(
+      console.log('[SW] Periodic sync for widget updates')
+    );
+  }
+});
+
+// Push Notification Handler
+self.addEventListener('push', (event) => {
+  const data = event.data ? event.data.json() : {};
+  const title = data.title || 'Núcleo Familiar';
+  const options = {
+    body: data.body || 'Tienes nuevas actualizaciones',
+    icon: '/icons/icon-192x192.png',
+    badge: '/icons/icon-192x192.png',
+    vibrate: [100, 50, 100],
+    data: { url: data.url || '/?view=hoy' },
+    actions: [
+      { action: 'open', title: 'Ver' },
+      { action: 'dismiss', title: 'Cerrar' }
+    ]
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(title, options)
   );
 });
 
